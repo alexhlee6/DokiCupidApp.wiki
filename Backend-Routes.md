@@ -9,6 +9,7 @@
 ### `users`
 * `GET api/users` - returns user info for current user, matched users, displayed users
 * `POST api/users` - signing up new user
+* `GET api/users/:userId` - returns a specific user's info
 
 ### `session`
 * `POST /api/session` - login user
@@ -16,14 +17,15 @@
 
 ### `matches` 
 * `GET /api/matches/` - returns all users matched with the current user
-* `GET /api/matches/:matchId` - returns a specific matched user's info 
 * `POST /api/matches` - creates a match between current user and another user
 * `DELETE /api/matches/:matchId` - deletes match between current user and other user
 
 ### `profiles`
 * `GET /api/profiles` - returns relevant profiles (either randomized or filtered)
 * `GET /api/profiles/:id` - returns specific user's profile and details
+* `POST /api/profiles` - create a user's profile
 * `PATCH /api/profiles/:currentUserId` - creating/editing current user's own profile
+* _`DELETE /api/profiles/:currentUserId`_ - (maybe) delete/clear user's own profile
 
 ### `messages` 
 * `GET /api/messages` - returns all of the current user's most recent messages with each user`
