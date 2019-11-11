@@ -1,4 +1,4 @@
-# dokicupid
+# DokiCupid
 Welcome to the DokiCupidApp wiki!
 
 ## Design Documents:
