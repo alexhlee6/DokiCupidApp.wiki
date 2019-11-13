@@ -38,7 +38,7 @@ The following routes are defined in the `(Main Component)` within App:
   * `MessageIndex`
     * `MessageIndexItem`
     * `MessageIndexForm`
-* `/profile`
+* `/profiles/:profileId`
   * `ProfileShow`
-* `/profile/edit`
+* `/profiles/{ currentUserProfileId }/edit`
   * `ProfileForm`
