@@ -55,7 +55,7 @@
 | id                    | integer   | not null, primary key          |
 | user_id               | integer   | not null, indexed, foreign key |
 | fname                 | string    | not null, indexed              |
-| location              | string    | not null, indexed              |
+| zipcode               | integer   | not null, indexed              |
 | bio                   | text      | not null                       |
 | identify_as           | string    | not null, indexed              |
 | looking_for           | string    | not null, indexed              |
@@ -64,7 +64,7 @@
 | updated_at            | datetime  | not null                       |
 * `user_id` references `users` 
 * index on `looking_for`
-* index on `location`
+* index on `zipcode`
 * index on `identify_as`
 
 
