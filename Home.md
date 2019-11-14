@@ -1,6 +1,6 @@
 # DokiCupid
 Welcome to the DokiCupidApp wiki!
-### Heroku Link: https://dokicupid.herokuapp.com/#/
+### Heroku Link: https://dokicupid.herokuapp.com/
 
 ## Design Documents:
 * [Schema](https://github.com/alex629lee/DokiCupidApp/wiki/Schema)
