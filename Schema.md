@@ -27,7 +27,7 @@
 | updated_at        | datetime  | not null                       |
 * `user_id` references users
 * `requested_user_id` references users 
-* index on `[:user_id, :matched_user_id], unique: true`
+* index on `[:user_id, :requested_user_id], unique: true`
 
 
 
