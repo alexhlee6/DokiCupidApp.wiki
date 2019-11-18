@@ -17,16 +17,16 @@
 
 
 ## `matches` 
-| column name     | data type | details                        |
-|-----------------|-----------|--------------------------------|
-| id              | integer   | not null, primary key          |
-| user_id         | integer   | not null, indexed, foreign key |
-| matched_user_id | integer   | not null, indexed, foreign key |
-| is_matched      | boolean   | not null, default: false       |
-| created_at      | datetime  | not null                       |
-| updated_at      | datetime  | not null                       |
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| id                | integer   | not null, primary key          |
+| user_id           | integer   | not null, indexed, foreign key |
+| requested_user_id | integer   | not null, indexed, foreign key |
+| is_matched        | boolean   | not null, default: false       |
+| created_at        | datetime  | not null                       |
+| updated_at        | datetime  | not null                       |
 * `user_id` references users
-* `matched_user_id` references users 
+* `requested_user_id` references users 
 * index on `[:user_id, :matched_user_id], unique: true`
 
 
