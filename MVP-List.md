@@ -6,7 +6,7 @@
 * Users can create, view, update, and destroy their own profile.
 * Users can view profiles of other users.
 * Profiles will feature user images, bio, 'looking for', shared personality quiz answers, and other details.
-* Users must answer 15 personality questions, used to calculate compatibility ratings with other users.
+* Users must answer 10 personality questions, used to calculate compatibility ratings with other users.
 * Users are shown compatibility percentages with other users, calculated based on each user's personality quiz answers. 
 
 ## 3. Matching Feature 
