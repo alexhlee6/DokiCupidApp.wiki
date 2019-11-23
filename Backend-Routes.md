@@ -16,19 +16,21 @@
 * `DELETE /api/session` - logout user
 
 ### `matches` 
-* `GET /api/matches/` - returns all users matched with the current user
-* `POST /api/matches` - creates a match between current user and another user
-* `DELETE /api/matches/:matchId` - deletes match between current user and other user
+* `GET /api/matches/` - returns all users matched with the current user, users who "liked" current user, and users who the current user "liked" 
+* `POST /api/matches` - if match already exists in database, set `is_matched` to `true` and return the match; if no match exists yet, creates a match between current user and another user with `is_matched` defaulting to `false`
+* `DELETE /api/matches/:matchId` - destroys match between current user and other user
 
 ### `profiles`
-* `GET /api/profiles` - returns relevant profiles (either randomized or filtered)
+* `GET /api/profiles` - returns relevant profiles as an array or object
 * `GET /api/profiles/:id` - returns specific user's profile and details
 * `POST /api/profiles` - create a user's profile
-* `PATCH /api/profiles/:currentUserId` - creating/editing current user's own profile
-* _`DELETE /api/profiles/:currentUserId`_ - (maybe) delete/clear user's own profile
+* `PATCH /api/profiles/:currentUserId` - editing current user's own profile
+* `DELETE /api/profiles/:currentUserId` - delete user's own profile (can create a new one) 
 
-### `messages` 
-* `GET /api/messages` - returns all of the current user's most recent messages with each user`
-* `GET /api/messages/:matchId` - returns all of the current user's messages with one user
-* `POST /api/messages/:matchId` - creating a message to be shared with one user
-* `DELETE /api/messages/:matchId/:messageId` - deleting a specific message sent by the current user
+### `photos` 
+* `DELETE /api/photos/:photoId` - find current user's ActiveStorage photo attachment by photoId and call `.purge`, then return the current user's updated profile (without deleted photo)
+
+### `conversations` 
+* `GET /api/conversations` - returns all of the current user's conversations and their respective matched users`
+* `GET /api/conversations/:conversationId` - returns one of the current user's conversations and all of the current user's messages with the other user 
+* `POST /api/conversations` - create/start a conversation with a matched user
