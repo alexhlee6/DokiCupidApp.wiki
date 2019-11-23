@@ -10,31 +10,31 @@ The components are organized as follows:
 
 The following routes are defined in the `(Main Component)` within App:
 
-* `/`
+* **`/`**
   * `Splash`
-* `/login`
+* **`/login`**
   * `SessionForm`
-* `/signup`
+* **`/signup`**
   * `SessionForm`
-* `/home`
+* **`/home`**
   * `DoubleTake`
-* `/profiles/:profileId`
+* **`/profiles/:profileId`**
   * `ProfileShow`
     * `/profiles/new`
       * `ProfileForm`
-    * `/profiles/{currentUserProfileId}/edit` 
+    * `/profiles/{currentUserProfileId}/edit`
       * `ProfileForm`
-* `/explore`
+* **`/explore`**
   * `ProfileIndex`
-* `/search`
+* **`/search`**
   * `Search`
     * `SearchResults`
-* `/matches`
+* **`/matches`**
   * `MatchIndex`
     * `/my-matches`
     * `/who-likes-you`
     * `/who-you-liked`
-* `/messages`
+* **`/messages`**
   * `MessageIndex`
     * `/:conversationId` 
       * `MessageShow`
