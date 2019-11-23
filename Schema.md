@@ -15,40 +15,6 @@
 * index on `session_token, unique: true`
 
 
-
-## `matches` 
-| column name       | data type | details                        |
-|-------------------|-----------|--------------------------------|
-| id                | integer   | not null, primary key          |
-| user_id           | integer   | not null, indexed, foreign key |
-| requested_user_id | integer   | not null, indexed, foreign key |
-| is_matched        | boolean   | default: false                 |
-| created_at        | datetime  | not null                       |
-| updated_at        | datetime  | not null                       |
-* `user_id` references users
-* `requested_user_id` references users 
-* index on `[:user_id, :requested_user_id], unique: true`
-
-
-
-## `messages`
-| column name  | data type | details                        |
-|--------------|-----------|--------------------------------|
-| id           | integer   | not null, primary key          |
-| user_id      | integer   | not null, indexed, foreign key |
-| recipient_id | integer   | not null, indexed, foreign key |
-| match_id     | integer   | not null, indexed, foreign key |
-| body         | text      | not null                       |
-| read         | boolean   | default: false                 |
-| created_at   | datetime  | not null                       |
-| updated_at   | datetime  | not null                       |
-* `user_id` references `users`
-* `recipient_id` references `users`
-* `match_id` references `matches`
-* index on `[:user_id, :recipient_id]`
-
-
-
 ## `profiles`
 | column name           | data type | details                        |
 |-----------------------|-----------|--------------------------------|
@@ -68,3 +34,45 @@
 * index on `identify_as`
 
 
+## `matches` 
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| id                | integer   | not null, primary key          |
+| user_id           | integer   | not null, indexed, foreign key |
+| requested_user_id | integer   | not null, indexed, foreign key |
+| is_matched        | boolean   | default: false                 |
+| created_at        | datetime  | not null                       |
+| updated_at        | datetime  | not null                       |
+* `user_id` references users
+* `requested_user_id` references users 
+* index on `[:user_id, :requested_user_id], unique: true`
+
+
+## `conversations`
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| id              | integer   | not null, primary key          |
+| sender_id       | integer   | not null, indexed, foreign key |
+| recipient_id    | integer   | not null, indexed, foreign key |
+| created_at      | datetime  | not null                       |
+| updated_at      | datetime  | not null                       |
+* `sender_id` references `users`
+* `recipient_id` references `users`
+* index on `[:sender_id, :recipient_id], unique: true`
+
+
+
+## `messages`
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| id              | integer   | not null, primary key          |
+| user_id         | integer   | not null, indexed, foreign key |
+| conversation_id | integer   | not null, indexed, foreign key |
+| body            | text      | not null                       |
+| read            | boolean   | default: false                 |
+| created_at      | datetime  | not null                       |
+| updated_at      | datetime  | not null                       |
+* `user_id` references `users`
+* `conversation_id` references `conversations`
+* index on `:user_id`
+* index on `:conversation_id`
